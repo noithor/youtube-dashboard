@@ -1,0 +1,87 @@
+Ótimo! O arquivo `index.html` está criado e aberto. Agora vamos colocar o código.
+
+**1. Clique na área preta do editor.**
+
+**2. Cole TODO este código:**
+
+```
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Simulator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10121a;color:white;font-family:Arial;padding:30px}
+h1{color:#ff4545}
+.panel{background:#1c2030;padding:25px;border-radius:14px;margin:20px 0}
+.number{font-size:48px;font-weight:bold;color:#ff4545}
+button{padding:13px 25px;border:0;border-radius:8px;cursor:pointer;margin:8px}
+.start{background:#20c879;color:white}
+.stop{background:#e54848;color:white}
+input{padding:12px;border-radius:7px;border:0;width:120px}
+#history{max-height:220px;overflow:auto}
+</style>
+</head>
+<body>
+
+<h1>▶ View Simulator</h1>
+<p>Simulador local de acessos fictícios</p>
+
+<div class="panel">
+<p>Acessos simulados</p>
+<div class="number" id="count">0</div>
+<p id="status">Status: parado</p>
+</div>
+
+<div class="panel">
+<label>Quantidade de acessos:</label>
+<input type="number" id="amount" value="20" min="1" max="1000">
+<br><br>
+<button class="start" onclick="start()">INICIAR</button>
+<button class="stop" onclick="stop()">PARAR</button>
+<button onclick="reset()">ZERAR</button>
+</div>
+
+<div class="panel">
+<h3>Histórico de simulação</h3>
+<div id="history">Nenhum acesso registrado.</div>
+</div>
+
+<script>
+let count=0;
+let timer=null;
+let limit=20;
+
+function start(){
+if(timer)return;
+limit=Math.min(1000,Math.max(1,Number(document.getElementById("amount").value)||20));
+document.getElementById("status").textContent="Status: simulando";
+timer=setInterval(()=>{
+count++;
+document.getElementById("count").textContent=count;
+let history=document.getElementById("history");
+if(count===1)history.innerHTML="";
+history.innerHTML="<p>Acesso fictício "+count+" — "+new Date().toLocaleTimeString()+"</p>"+history.innerHTML;
+if(count>=limit)stop();
+},500);
+}
+
+function stop(){
+clearInterval(timer);
+timer=null;
+document.getElementById("status").textContent="Status: parado";
+}
+
+function reset(){
+stop();
+count=0;
+document.getElementById("count").textContent=0;
+document.getElementById("history").textContent="Nenhum acesso registrado.";
+}
+</script>
+
+</body>
+</html>
